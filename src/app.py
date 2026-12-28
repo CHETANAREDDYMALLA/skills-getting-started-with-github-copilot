@@ -8,7 +8,8 @@ for extracurricular activities at Mergington High School.
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
-import os
+import osactivities = {
+    "Chess C
 from pathlib import Path
 
 app = FastAPI(title="Mergington High School API",
@@ -20,8 +21,7 @@ app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
           "static")), name="static")
 
 # In-memory activity database
-activities = {
-    "Chess Club": {
+lub": {
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Fridays, 3:30 PM - 5:00 PM",
         "max_participants": 12,
@@ -61,6 +61,9 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+
+    if any(participant.lower() == email.lower() for participant in activity["participants"]):
+        raise HTTPException(status_code=400, detail="Student is already registered for this activity")
 
     # Add student
     activity["participants"].append(email)
