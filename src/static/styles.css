@@ -108,6 +108,59 @@ button:hover {
   background-color: #3949ab;
 }
 
+.participants {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ddd;
+}
+
+.participants h5 {
+  margin-bottom: 8px;
+  color: #1a237e;
+}
+
+.participant-list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background-color: white;
+  border-radius: 4px;
+}
+
+.participant-item span {
+  overflow-wrap: anywhere;
+}
+
+.empty-participants {
+  color: #666;
+  font-style: italic;
+}
+
+.unregister-button {
+  flex-shrink: 0;
+  background-color: #c62828;
+  padding: 4px 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.unregister-button:hover:not(:disabled) {
+  background-color: #b71c1c;
+}
+
+.unregister-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .message {
   margin-top: 20px;
   padding: 10px;
